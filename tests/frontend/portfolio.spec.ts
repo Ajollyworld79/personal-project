@@ -32,7 +32,7 @@ test('prerendered content and navigation work without JavaScript', async ({ brow
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:8010/projects');
   await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
-  await expect(page.locator('.project-card')).toHaveCount(7);
+  await expect(page.locator('.project-card')).toHaveCount(8);
   await page.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page.getByRole('heading', { name: /Experience/ })).toBeVisible();
   await context.close();

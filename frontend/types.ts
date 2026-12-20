@@ -3,7 +3,8 @@ import { z } from 'zod';
 const externalUrl = z.url().refine(value => value.startsWith('https://') || value.startsWith('http://'));
 export const projectSchema = z.object({
   slug: z.string(), title: z.string(), description: z.string(), technologies: z.array(z.string()),
-  repo_url: externalUrl.nullable(), live_url: externalUrl.nullable(), image: z.string().nullable(),
+  repo_url: externalUrl.nullable(), live_url: externalUrl.nullable(), package_url: externalUrl.nullable(),
+  image: z.string().nullable(),
 });
 export const contentSchema = z.object({
   author: z.string(), year: z.number(), projects: z.array(projectSchema),

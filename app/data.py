@@ -4,6 +4,28 @@ from pydantic import HttpUrl
 
 PROJECTS = [
     Project(
+        slug="steptrace",
+        title="steptrace — git bisect for AI Coding Agent Sessions",
+        description=(
+            "Open-source tool that finds the step where a coding agent broke your code. It reads the session logs Claude Code, Codex, GitHub Copilot and other agents already write, rebuilds the repository as it was after any step, and bisects to the first step that makes your tests fail. Installs with <code>pip install agent-steptrace</code> from PyPI."
+            "<!--more-->"
+            "<strong>The problem.</strong> A coding agent works through 100–200 steps, reports \"tests pass\", and something is broken. steptrace names the step that did it, with its diff, the user's request that led to it and the agent's reasoning right before it. It needs no setup in the agent and makes no model calls."
+            "<br><br>"
+            "<strong>How it works.</strong> Adapters turn each agent's log into one timeline of messages, tool calls and file changes. A rebuild engine replays every change onto a separate git clone from the session's base commit and checks each rebuilt file against everything the log can prove: patches, the agent's file backups, change-ledger fingerprints and the agent's own commits. Each step is marked ok, opaque, uncertain or mismatch. Bisect then binary-searches those states with your test command. It handles flaky tests (majority of runs), per-state setup, timeouts and failures that come and go, and warns when an unlogged shell command could be the real cause."
+            "<br><br>"
+            "<strong>Seven agents, built for changing log formats.</strong> Claude Code, Codex, omp and GitHub Copilot in VS Code are tested on real sessions; Pi, Copilot CLI and Gemini CLI are experimental. Adapters are driven by declarative TOML specs and report unknown entry types and fields instead of failing, and a daily canary catches a format change the day an agent updates."
+            "<br><br>"
+            "<strong>One registry, three surfaces.</strong> Every capability is defined once as a typed operation. The Typer CLI and the FastAPI HTTP API are generated from it, the React UI renders whatever the API lists, and a parity test fails if they drift apart. Bisect progress streams live to the browser."
+            "<br><br>"
+            "<strong>Security and quality.</strong> Everything runs locally, and your repository is never touched. Credentials are redacted in all output; the UI requires a login (one-time link or scrypt-hashed password, server-side sessions, host and origin checks), and paths from the logs cannot reach outside the repository. 300+ tests, ruff and mypy clean, CI on Linux and Windows, released to PyPI through trusted publishing, Apache-2.0 licensed."
+        ),
+        technologies=["Python 3.14", "LLM agents", "FastAPI", "Typer", "Pydantic", "React 19", "TypeScript", "git", "uv", "PyPI"],
+        repo_url=cast(HttpUrl, "https://github.com/Ajollyworld79/steptrace"),
+        package_url=cast(HttpUrl, "https://pypi.org/project/agent-steptrace/"),
+        image="assets/images/projects/steptrace.webp",
+    ),
+
+    Project(
         slug="llm-assistant",
         title="AI-Powered IT Support Agent with RAG",
         description=(
@@ -140,6 +162,7 @@ PROJECTS = [
 
 # Display order — strongest projects first on /projects.
 _ORDER = [
+    "steptrace",
     "the-cold-file",
     "llm-assistant",
     "document-intelligence-pipeline",

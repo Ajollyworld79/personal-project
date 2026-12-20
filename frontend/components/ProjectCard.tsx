@@ -3,7 +3,7 @@ import type { Project } from '../types';
 import { apologySchema } from '../types';
 import { getJson } from '../lib/api';
 import { Dialog } from './Dialog';
-import { RepoIcon, LockIcon, PlayIcon } from './OriginalIcons';
+import { RepoIcon, LockIcon, PlayIcon, PackageIcon } from './OriginalIcons';
 
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }): React.JSX.Element {
   const [dialog,setDialog]=useState<'diagram'|'apology'|null>(null);
@@ -26,6 +26,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
     {featured ? <><p dangerouslySetInnerHTML={{__html:summary}} />{more}</> : <div className="project-description"><p dangerouslySetInnerHTML={{__html:summary}} />{more}</div>}
     {featured ? <p className="tech-tags">{project.technologies.map(tech=><span key={tech}><span className="tech-badge">{tech}</span>{' '}</span>)}</p> : <div className="project-tech">{project.technologies.map(tech=><span key={tech} className="tech-badge">{tech}</span>)}</div>}
     <div className="project-actions">{project.repo_url ? <a href={project.repo_url} target="_blank" rel="noopener noreferrer" className={featured ? 'button' : 'button project-btn'}>{!featured ? <RepoIcon /> : null}View Code</a> : !featured ? <span className="button project-btn-alt is-disabled" aria-disabled="true" title="Private repository — contact guch79@gmail.com"><LockIcon />Private repo</span> : null}
+      {project.package_url ? <a href={project.package_url} target="_blank" rel="noopener noreferrer" className={featured ? 'button' : 'button project-btn-alt'}>{!featured ? <PackageIcon /> : null}PyPI</a> : null}
       {project.slug === 'apology-service' ? <button className="button project-btn-alt" onClick={()=>void generateApology()} disabled={busy}><PlayIcon />{busy ? 'Generating…' : 'Generate Live Apology'}</button> : project.live_url ? <a className={featured ? 'button primary' : 'button project-btn-alt'} href={project.live_url} target="_blank" rel="noopener noreferrer">{featured ? 'Demo' : 'Live Demo'}</a> : null}
     </div>{error ? <p className="error" role="alert">{error}</p> : null}
   </article>

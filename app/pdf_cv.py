@@ -421,7 +421,8 @@ def _projects_pages(pdf: FPDF, projects) -> None:
                 chip_rows += 1
                 x = 0.0
             x += w + 1.8
-        n_links = int(bool(project.repo_url)) + int(bool(project.live_url))
+        n_links = (int(bool(project.repo_url)) + int(bool(project.live_url))
+                   + int(bool(project.package_url)))
         card_h = (pad + 5.6 + 1.6 + len(desc_lines) * 4.1 + 2.6
                   + chip_rows * 7.2 + (n_links * 3.9 + 1.2 if n_links else 0) + pad - 1)
 
@@ -459,6 +460,8 @@ def _projects_pages(pdf: FPDF, projects) -> None:
             links.append(("live", str(project.live_url)))
         if project.repo_url:
             links.append(("code", str(project.repo_url)))
+        if project.package_url:
+            links.append(("pypi", str(project.package_url)))
         for label, url in links:
             short = url.replace("https://", "").replace("http://", "").rstrip("/")
             pdf.set_xy(tx, ty)
