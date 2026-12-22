@@ -62,4 +62,4 @@ async def render_page(page: str, title: str, meta_description: str,
     return await render_template("react.html", page=page, title=title, meta_description=meta_description,
                                  content=content, entry=entry, css=css, prerendered=prerendered,
                                  dev_server=dev_server, canonical=page_url(page), json_ld=person_schema(cv),
-                                 share_image=share_image, share_image_alt=share_image_alt)
+                                 share_image=f"{base_url()}/static/{share_image}", share_image_alt=share_image_alt)

@@ -92,6 +92,8 @@ async def test_page_canonical_and_person_json_ld(path, url):
     html = await (await app.test_client().get(path)).get_data(as_text=True)
     assert f'<link rel="canonical" href="{url}">' in html
     assert f'<meta property="og:url" content="{url}">' in html
+    # The proxy terminates TLS, so a URL built from the request would say http.
+    assert f'<meta property="og:image" content="{BASE}/static/assets/images/' in html
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     data = json.loads(block.group(1))
     assert data['@type'] == 'Person'
