@@ -13,7 +13,7 @@ DIST = ROOT / "static/dist"
 def cv_content() -> dict:
     return json.loads((ROOT / "content/cv.json").read_text(encoding="utf-8"))
 
-PAGE_PATHS = {"home": "/", "about": "/about", "projects": "/projects"}
+PAGE_PATHS = {"home": "/", "about": "/about", "projects": "/projects", "steptrace": "/projects/steptrace"}
 
 def base_url() -> str:
     return cv_content()["contact"]["portfolio"].rstrip("/")
@@ -47,7 +47,9 @@ def _built_page(page: str) -> tuple[str, list[str], str, dict]:
     content = json.loads((DIST / "prerender/content.json").read_text(encoding="utf-8"))
     return entry, css, prerendered, content
 
-async def render_page(page: str, title: str, meta_description: str) -> str:
+async def render_page(page: str, title: str, meta_description: str,
+                      share_image: str = "assets/images/me.jpg",
+                      share_image_alt: str = "Gustav Wind Christensen") -> str:
     dev_server = os.environ.get("VITE_DEV_SERVER", "").rstrip("/")
     if dev_server:
         dev_server += "/static/dist"
@@ -59,4 +61,5 @@ async def render_page(page: str, title: str, meta_description: str) -> str:
     cv = cv_content()
     return await render_template("react.html", page=page, title=title, meta_description=meta_description,
                                  content=content, entry=entry, css=css, prerendered=prerendered,
-                                 dev_server=dev_server, canonical=page_url(page), json_ld=person_schema(cv))
+                                 dev_server=dev_server, canonical=page_url(page), json_ld=person_schema(cv),
+                                 share_image=share_image, share_image_alt=share_image_alt)

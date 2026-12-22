@@ -15,7 +15,7 @@ for (const width of [375, 768, 1024, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     await mockLive(page);
-    for (const [path, heading] of [['/', 'Gustav'], ['/about', 'Gustav Wind Christensen'], ['/projects', 'Projects']]) {
+    for (const [path, heading] of [['/', 'Gustav'], ['/about', 'Gustav Wind Christensen'], ['/projects', 'Projects'], ['/projects/steptrace', 'Find the step']]) {
       await page.goto(path ?? '/');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(heading ?? '');
       await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
@@ -51,7 +51,7 @@ test('GitHub calendar accepts the backend format and preserves weekday positions
 test('pages reflow with 200 percent text on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await mockLive(page);
-  for (const path of ['/', '/about', '/projects']) {
+  for (const path of ['/', '/about', '/projects', '/projects/steptrace']) {
     await page.goto(path);
     await page.addStyleTag({ content: 'html{font-size:200% !important}' });
     await page.evaluate(() => document.fonts.ready);

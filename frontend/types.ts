@@ -4,6 +4,7 @@ const externalUrl = z.url().refine(value => value.startsWith('https://') || valu
 export const projectSchema = z.object({
   slug: z.string(), title: z.string(), description: z.string(), technologies: z.array(z.string()),
   repo_url: externalUrl.nullable(), live_url: externalUrl.nullable(), package_url: externalUrl.nullable(),
+  walkthrough: z.string().startsWith('/').nullable(),
   image: z.string().nullable(),
 });
 export const contentSchema = z.object({
@@ -20,7 +21,7 @@ export const contentSchema = z.object({
 });
 export type Content = z.infer<typeof contentSchema>;
 export type Project = z.infer<typeof projectSchema>;
-export const pageSchema = z.enum(['home', 'about', 'projects']);
+export const pageSchema = z.enum(['home', 'about', 'projects', 'steptrace']);
 export type Page = z.infer<typeof pageSchema>;
 export const channelSchema = z.object({
   upload_count: z.number(), upload_count_exact: z.boolean().optional(),

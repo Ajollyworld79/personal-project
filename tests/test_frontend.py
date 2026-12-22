@@ -24,7 +24,7 @@ async def test_opt_in_github_preview_uses_public_calendar(monkeypatch, http):
     assert 'headers' not in http.calls[0][2]
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('path,title', [('/', 'Production AI Engineer'), ('/about', 'About Gustav'), ('/projects', 'Production AI Projects')])
+@pytest.mark.parametrize('path,title', [('/', 'Production AI Engineer'), ('/about', 'About Gustav'), ('/projects', 'Production AI Projects'), ('/projects/steptrace', 'Find the Step')])
 async def test_prerendered_routes(path, title):
     response = await app.test_client().get(path)
     html = await response.get_data(as_text=True)
@@ -66,7 +66,7 @@ async def test_dev_urls_include_vite_base(monkeypatch):
     assert 'data-prerendered="false"' in html
 
 BASE = 'https://gustavchristensen.dev'
-PAGES = [('/', BASE + '/'), ('/about', BASE + '/about'), ('/projects', BASE + '/projects')]
+PAGES = [('/', BASE + '/'), ('/about', BASE + '/about'), ('/projects', BASE + '/projects'), ('/projects/steptrace', BASE + '/projects/steptrace')]
 
 @pytest.mark.asyncio
 async def test_robots_txt_names_sitemap():

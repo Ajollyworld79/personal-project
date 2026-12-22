@@ -13,7 +13,7 @@ PROJECTS = [
             "<br><br>"
             "<strong>How it works.</strong> Adapters turn each agent's log into one timeline of messages, tool calls and file changes. A rebuild engine replays every change onto a separate git clone from the session's base commit and checks each rebuilt file against everything the log can prove: patches, the agent's file backups, change-ledger fingerprints and the agent's own commits. Each step is marked ok, opaque, uncertain or mismatch. Bisect then binary-searches those states with your test command. It handles flaky tests (majority of runs), per-state setup, timeouts and failures that come and go, and warns when an unlogged shell command could be the real cause."
             "<br><br>"
-            "<strong>Seven agents, built for changing log formats.</strong> Claude Code, Codex, omp and GitHub Copilot in VS Code are tested on real sessions; Pi, Copilot CLI and Gemini CLI are experimental. Adapters are driven by declarative TOML specs and report unknown entry types and fields instead of failing, and a daily canary catches a format change the day an agent updates."
+            "<strong>Eight agents, built for changing log formats.</strong> Claude Code, Codex, GitHub Copilot in VS Code and Google Antigravity are the core, tested on real sessions; omp, Pi, Copilot CLI and Gemini CLI are best effort. A bundled skill lets the agent find and fix the break itself. Adapters are driven by declarative TOML specs and report unknown entry types and fields instead of failing, and a daily canary catches a format change the day an agent updates."
             "<br><br>"
             "<strong>One registry, three surfaces.</strong> Every capability is defined once as a typed operation. The Typer CLI and the FastAPI HTTP API are generated from it, the React UI renders whatever the API lists, and a parity test fails if they drift apart. Bisect progress streams live to the browser."
             "<br><br>"
@@ -22,6 +22,7 @@ PROJECTS = [
         technologies=["Python 3.14", "LLM agents", "FastAPI", "Typer", "Pydantic", "React 19", "TypeScript", "git", "uv", "PyPI"],
         repo_url=cast(HttpUrl, "https://github.com/Ajollyworld79/steptrace"),
         package_url=cast(HttpUrl, "https://pypi.org/project/agent-steptrace/"),
+        walkthrough="/projects/steptrace",
         image="assets/images/projects/steptrace.webp",
     ),
 

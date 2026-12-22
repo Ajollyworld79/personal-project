@@ -49,8 +49,8 @@ body { font-weight: 400; }
 }
 
 /* Readable actions, with a distinctly quieter unavailable repository. */
-.hero-actions .button, .cta-actions .button { color: #24131a !important; }
-.hero-actions .button.alt, .cta-actions .button.alt {
+.hero-actions .button, .cta-actions .button, .guide-actions .button { color: #24131a !important; }
+.hero-actions .button.alt, .cta-actions .button.alt, .guide-actions .button.alt {
   color: var(--ink) !important;
   box-shadow: inset 0 0 0 1px #7e596c;
 }

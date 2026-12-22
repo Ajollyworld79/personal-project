@@ -48,6 +48,20 @@ async def projects():
     )
 
 
+@bp.get("/projects/steptrace")
+async def steptrace():
+    return await render_page(
+        "steptrace",
+        title="steptrace — Find the Step Where Your Coding Agent Broke It",
+        meta_description=(
+            "git bisect for coding agent sessions. steptrace reads the logs Claude Code, Codex, Copilot "
+            "and Antigravity already write and finds the step that broke your tests."
+        ),
+        share_image="assets/images/projects/steptrace/share.png",
+        share_image_alt="steptrace naming step 44 as the first bad step",
+    )
+
+
 @bp.get("/robots.txt")
 async def robots():
     body = f"User-agent: *\nAllow: /\nSitemap: {base_url()}/sitemap.xml\n"
