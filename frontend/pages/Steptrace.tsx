@@ -90,7 +90,7 @@ export function Steptrace(): React.JSX.Element {
 
     <section className="guide-try"><h2>Try it in 30 seconds</h2>
       <Terminal label="Commands to try steptrace">{'# install it\nuv tool install agent-steptrace\n\n# create the demo session and find its bug\nsteptrace demo\nsteptrace bisect demo --test "python3 -m unittest -q"\n\n# or open the web UI in your browser\nsteptrace ui'}</Terminal>
-      <p>It needs git and <Out href="https://docs.astral.sh/uv/">uv</Out>; <code>pipx install agent-steptrace</code> works too, with Python 3.13 or newer. On Windows, write <code>python</code> instead of <code>python3</code> and install Git for Windows.</p>
+      <p>You need git. <Out href="https://docs.astral.sh/uv/">uv</Out> is the easiest way to install it, because it also gets Python for you, but it is not required: with Python 3.13 or newer, <code>pipx install agent-steptrace</code> or <code>pip install agent-steptrace</code> works just as well. On Windows, write <code>python</code> instead of <code>python3</code> and install Git for Windows.</p>
       <p>steptrace is open source under Apache 2.0. If a session of yours does not rebuild correctly, I would like to <Out href={`${REPO}/issues`}>hear about it</Out>.</p>
       <div className="guide-actions"><Out href={REPO} className="button">View on GitHub</Out><Out href={`${REPO}/blob/main/docs/user-guide.md`} className="button alt">User guide</Out><a href="/projects" className="button alt">All projects</a></div>
     </section>
