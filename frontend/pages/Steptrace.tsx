@@ -42,6 +42,12 @@ export function Steptrace(): React.JSX.Element {
       <p>Any test command in any language works, because only its exit code counts. Flaky tests can run several times per state, and a setup command can install dependencies first.</p>
     </section>
 
+    <section><h2>Or do it all in the browser</h2>
+      <p>Everything on this page also works without typing commands. Start the web UI with:</p>
+      <Terminal label="Command that starts the web UI">steptrace ui</Terminal>
+      <p>Your browser opens by itself, already logged in. Pick a session under <strong>All sessions</strong>, or press <strong>Demo</strong> to create the example used here. The page runs on your own machine at <code>http://127.0.0.1:8770</code> for as long as the command does; stop it with <code>Ctrl+C</code>.</p>
+    </section>
+
     <section><h2>See what the agent did</h2>
       <p>The timeline lists every message, tool call and file change. Pick a step to see its input, result and diff, or filter by file to follow one of them through the session.</p>
       <Shot name="timeline" alt="The steptrace timeline with step 44 selected, showing the edit to invoice.py and its diff">Step #44 in the timeline. “Opaque” marks shell commands that could have changed files without the log saying so.</Shot>
@@ -83,7 +89,7 @@ export function Steptrace(): React.JSX.Element {
     </section>
 
     <section className="guide-try"><h2>Try it in 30 seconds</h2>
-      <Terminal label="Commands to try steptrace">{'uv tool install agent-steptrace\nsteptrace demo\nsteptrace bisect demo --test "python3 -m unittest -q"\nsteptrace ui'}</Terminal>
+      <Terminal label="Commands to try steptrace">{'# install it\nuv tool install agent-steptrace\n\n# create the demo session and find its bug\nsteptrace demo\nsteptrace bisect demo --test "python3 -m unittest -q"\n\n# or open the web UI in your browser\nsteptrace ui'}</Terminal>
       <p>It needs git and <Out href="https://docs.astral.sh/uv/">uv</Out>; <code>pipx install agent-steptrace</code> works too, with Python 3.13 or newer. On Windows, write <code>python</code> instead of <code>python3</code> and install Git for Windows.</p>
       <p>steptrace is open source under Apache 2.0. If a session of yours does not rebuild correctly, I would like to <Out href={`${REPO}/issues`}>hear about it</Out>.</p>
       <div className="guide-actions"><Out href={REPO} className="button">View on GitHub</Out><Out href={`${REPO}/blob/main/docs/user-guide.md`} className="button alt">User guide</Out><a href="/projects" className="button alt">All projects</a></div>
