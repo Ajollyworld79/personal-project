@@ -24,7 +24,7 @@ async def test_opt_in_github_preview_uses_public_calendar(monkeypatch, http):
     assert 'headers' not in http.calls[0][2]
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('path,title', [('/', 'Production AI Engineer'), ('/about', 'About Gustav'), ('/projects', 'Production AI Projects'), ('/projects/steptrace', 'Find the Step')])
+@pytest.mark.parametrize('path,title', [('/', 'Production AI Engineer'), ('/about', 'About Gustav'), ('/projects', 'Production AI Projects'), ('/projects/steptrace', 'It Used to Work')])
 async def test_prerendered_routes(path, title):
     response = await app.test_client().get(path)
     html = await response.get_data(as_text=True)

@@ -15,7 +15,7 @@ for (const width of [375, 768, 1024, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     await mockLive(page);
-    for (const [path, heading] of [['/', 'Gustav'], ['/about', 'Gustav Wind Christensen'], ['/projects', 'Projects'], ['/projects/steptrace', 'Find the step']]) {
+    for (const [path, heading] of [['/', 'Gustav'], ['/about', 'Gustav Wind Christensen'], ['/projects', 'Projects'], ['/projects/steptrace', 'It used to work']]) {
       await page.goto(path ?? '/');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(heading ?? '');
       await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);

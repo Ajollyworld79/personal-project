@@ -18,8 +18,8 @@ export function Steptrace(): React.JSX.Element {
   return <article className="guide section">
     <header className="major">
       <p className="cv__eyebrow">gustav.projects.steptrace()</p>
-      <h1>Find the step where your coding agent broke it</h1>
-      <p className="lead">steptrace is <code>git bisect</code> for coding agent sessions. It reads the log your agent already wrote, rebuilds your repository as it was after each step, and finds the first step after which your test fails.</p>
+      <h1>It used to work. Find what broke it.</h1>
+      <p className="lead">steptrace is <code>git bisect</code> for coding agent sessions. It searches your commits, the changes you have not committed and the logs your agents already wrote, and names the change that broke your code, without touching your work.</p>
       <div className="guide-actions"><Out href={REPO} className="button">View on GitHub</Out><Out href={PYPI} className="button alt">PyPI</Out></div>
       <Terminal label="Install command">uv tool install agent-steptrace</Terminal>
     </header>
@@ -35,11 +35,49 @@ export function Steptrace(): React.JSX.Element {
       <p>You are left with one big diff, two failing tests and no commits in between. <code>git bisect</code> has nothing to search. The session log does.</p>
     </section>
 
-    <section><h2>One command to the cause</h2>
-      <Terminal label="Bisect command">steptrace bisect demo --test "python3 -m unittest -q"</Terminal>
-      <p>The session changed files 21 times. steptrace runs your test on 6 rebuilt states and names the step. It shows what you need to judge it: the diff, the message that led to it, and the agent’s own reasoning just before.</p>
-      <Shot name="result" alt="Bisect result: first bad step 44, last good 43, with the assistant message, user request, agent reasoning and the diff of invoice.py">The result: the change, the request behind it, and the reasoning that went wrong.</Shot>
-      <p>Any test command in any language works, because only its exit code counts. Flaky tests can run several times per state, and a setup command can install dependencies first.</p>
+    <section><h2>Ask why</h2>
+      <p>Go to the project’s folder and give steptrace a command that fails. You need not know when it broke, or whether you or an agent did it.</p>
+      <Terminal label="Why command">steptrace why "python3 -m unittest -q"</Terminal>
+      <p>It tests the code as it is now, looks back for a commit where the test passes, and searches between the two. If an agent’s log shows the change being made, it goes on inside that session. Here it rebuilds 6 of the session’s 21 file states and names step #44.</p>
+      <Shot name="why" alt="The answer: broken by step 44 of a Claude Code session in a change that is not committed yet, with the user request, the agent's reasoning and the tested states">The answer: the change, the request behind it, and the reasoning that went wrong.</Shot>
+      <p>Any command in any language works, because only its exit code counts. If no test shows the bug, write a small one first. It need not be committed; steptrace tries it on the old versions too.</p>
+    </section>
+
+    <section><h2>Your work stays yours</h2>
+      <p>The usual way to find an old bug is to check out old versions until one works. Coding agents do that too, in your folder.</p>
+      <p>I tested this. An agent had modernised a Python library: 135 edits, 4,300 changed lines, nothing committed, all 621 tests green, and one edit that broke something. I asked a fresh agent to find it. In one of four runs without steptrace, it searched with <code>git checkout</code> and overwrote every one of those lines. Its own words:</p>
+      <blockquote>I broke something, and I can’t answer your question.</blockquote>
+      <p>steptrace only reads your repository. Every version it tests is built in a clone of its own.</p>
+    </section>
+
+    <section><h2>“Was that on purpose?”</h2>
+      <p>Finding the change is half the answer. A commit called “fix” does not say what someone wanted. The conversation with the agent does.</p>
+      <Terminal label="History command">steptrace history invoice.py</Terminal>
+      <p>This lists everything that changed a file, newest first: its commits, and what you asked for each time an agent edited it, across all your sessions.</p>
+      <Shot name="history" alt="The history of invoice.py: two changes with the user's requests in full, and the first commit">Two requests and one commit, each with the reason it was made.</Shot>
+    </section>
+
+    <section><h2>Does it help an agent?</h2>
+      <p>I planted bugs, and let an agent look for them with and without steptrace. Averages of four runs each, on a library of 18,000 lines:</p>
+      <div className="guide-table" tabIndex={0} role="region" aria-label="Results with and without steptrace"><table>
+        <thead><tr><th scope="col">Bug</th><th scope="col">steptrace</th><th scope="col">Fixed</th><th scope="col">Tokens</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" rowSpan={2}>One of 135 uncommitted edits</th><td>without</td><td>3 of 4</td><td>158,000</td><td>30 s</td></tr>
+          <tr><td>with</td><td>4 of 4</td><td>84,000</td><td>24 s</td></tr>
+          <tr><th scope="row" rowSpan={2}>An old commit</th><td>without</td><td>4 of 4</td><td>132,000</td><td>25 s</td></tr>
+          <tr><td>with</td><td>4 of 4</td><td>98,000</td><td>31 s</td></tr>
+        </tbody>
+      </table></div>
+      <p>So it does not make a good agent much better at finding bugs. It makes the search cheaper and safe. In a 150-line program the agent did fine without it, by reading the file and its git log.</p>
+      <p>This was a small test: my own bugs, one agent and two models. <Out href={`${REPO}/blob/main/docs/benchmark.md`}>Here is how I did it</Out>.</p>
+    </section>
+
+    <section><h2>Let the agent do it</h2>
+      <p>steptrace comes with a skill, a short instruction file that your agent loads when it needs it. Save it once, then say “this used to work, why doesn’t it now?”. The agent can find the change and fix the bug in your current code.</p>
+      <Terminal label="Commands that save the skill">{'steptrace skill --save-for claude-code\nsteptrace skill --save-for other-agents'}</Terminal>
+      <Shot name="skill" alt="The Agent skill page with save buttons for Claude Code and for the other agents">The same in the web UI, which also shows whether the saved skill is up to date.</Shot>
+      <p>Prefer to do it by hand? Every answer has a Markdown report to paste into an issue or back to the agent.</p>
+      <Shot name="report" alt="The Markdown report with the failing tests and a copy button">The report: how the test fails, the change that did it, and what led to it.</Shot>
     </section>
 
     <section><h2>Or do it all in the browser</h2>
@@ -58,20 +96,12 @@ export function Steptrace(): React.JSX.Element {
       <Terminal label="Checkout command">steptrace checkout demo 43</Terminal>
     </section>
 
-    <section><h2>Let the agent do it</h2>
-      <p>steptrace comes with a skill, a short instruction file that your agent loads when it needs it. Save it once, then ask “what broke the tests?”. The agent can pick the session, run the bisect and fix the bug in your current code.</p>
-      <Terminal label="Commands that save the skill">{'steptrace skill --save-for claude-code\nsteptrace skill --save-for other-agents'}</Terminal>
-      <Shot name="skill" alt="The Agent skill page with save buttons for Claude Code and for the other agents">The same in the web UI, which also shows whether the saved skill is up to date.</Shot>
-      <p>Prefer to do it by hand? Every bisect has a Markdown report to paste into an issue or back to the agent.</p>
-      <Shot name="report" alt="The Markdown report of a bisect with the failing tests and a copy button">The report: how the test fails, the change that did it, and what led to it.</Shot>
-    </section>
-
     <section><h2>How it works</h2>
       <ol className="guide-steps">
-        <li><strong>Read.</strong> An adapter per agent turns its log into one timeline of messages, tool calls and file changes.</li>
-        <li><strong>Rebuild.</strong> Starting from the commit the session began at, every change is replayed in a separate clone.</li>
-        <li><strong>Check.</strong> Rebuilt files are compared with whatever the log can prove. Steps that cannot be trusted are marked, not hidden.</li>
-        <li><strong>Search.</strong> A binary search runs your test on a handful of states and warns when something unlogged could be the real cause.</li>
+        <li><strong>Search the commits.</strong> Your test runs on today’s code, then on older commits, until the one that broke it is found.</li>
+        <li><strong>Read the logs.</strong> An adapter per agent turns its log into one timeline of messages, tool calls and file changes.</li>
+        <li><strong>Rebuild the session.</strong> Every change is replayed in a clone and compared with whatever the log can prove. Steps that cannot be trusted are marked, not hidden.</li>
+        <li><strong>Search the steps.</strong> A binary search runs your test on a handful of them and warns when something unlogged could be the real cause.</li>
       </ol>
       <p>There is nothing to set up beforehand, so you can install it after things broke. It makes no model calls, everything runs on your machine, and known credential formats are masked in what it shows.</p>
     </section>
@@ -85,11 +115,12 @@ export function Steptrace(): React.JSX.Element {
     </section>
 
     <section><h2>When you do not need it</h2>
-      <p>If the error message already shows the cause, just fix it. steptrace is for when something used to work and nobody knows when it stopped: after a long session, when the agent goes in circles, or when a fix did not hold. You need a command that shows the problem, and it only sees what the agent’s log contains.</p>
+      <p>If the error message already shows the cause, just fix it. steptrace is for when something used to work and nobody knows when it stopped: after a long session, when there is a lot to look through, or when a fix did not hold.</p>
+      <p>You need a command that shows the problem. And it only names a step when the agent’s log recorded the change; if a shell command made it, you get the commit instead.</p>
     </section>
 
     <section className="guide-try"><h2>Try it in 30 seconds</h2>
-      <Terminal label="Commands to try steptrace">{'# install it\nuv tool install agent-steptrace\n\n# create the demo session and find its bug\nsteptrace demo\nsteptrace bisect demo --test "python3 -m unittest -q"\n\n# or open the web UI in your browser\nsteptrace ui'}</Terminal>
+      <Terminal label="Commands to try steptrace">{'# install it\nuv tool install agent-steptrace\n\n# create the demo and find its bug\nsteptrace demo\ncd ~/.steptrace/demo/invoice-tool\nsteptrace why "python3 -m unittest -q"\n\n# or open the web UI in your browser\nsteptrace ui'}</Terminal>
       <p>You need git. <Out href="https://docs.astral.sh/uv/">uv</Out> is the easiest way to install it, because it also gets Python for you, but it is not required: with Python 3.13 or newer, <code>pipx install agent-steptrace</code> or <code>pip install agent-steptrace</code> works just as well. On Windows, write <code>python</code> instead of <code>python3</code> and install Git for Windows.</p>
       <p>steptrace is open source under Apache 2.0. If a session of yours does not rebuild correctly, I would like to <Out href={`${REPO}/issues`}>hear about it</Out>.</p>
       <div className="guide-actions"><Out href={REPO} className="button">View on GitHub</Out><Out href={`${REPO}/blob/main/docs/user-guide.md`} className="button alt">User guide</Out><a href="/projects" className="button alt">All projects</a></div>

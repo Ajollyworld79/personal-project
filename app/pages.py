@@ -52,13 +52,13 @@ async def projects():
 async def steptrace():
     return await render_page(
         "steptrace",
-        title="steptrace — Find the Step Where Your Coding Agent Broke It",
+        title="steptrace — It Used to Work. Find What Broke It.",
         meta_description=(
-            "git bisect for coding agent sessions. steptrace reads the logs Claude Code, Codex, Copilot "
-            "and Antigravity already write and finds the step that broke your tests."
+            "git bisect for coding agent sessions. steptrace searches your commits and the logs Claude Code, "
+            "Codex, Copilot and Antigravity already write, and names the change that broke your code."
         ),
         share_image="assets/images/projects/steptrace/share.png",
-        share_image_alt="steptrace naming step 44 as the first bad step",
+        share_image_alt="steptrace naming step 44 of a Claude Code session as what broke the tests",
     )
 
 

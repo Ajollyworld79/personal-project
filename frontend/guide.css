@@ -15,6 +15,12 @@
 .guide-figure a{display:block;border:0}
 .guide-figure figcaption{margin-top:.75rem;color:var(--ink-soft);font-size:.9rem;line-height:1.6;text-align:center}
 .guide > .guide-figure{width:100%;max-width:64rem;margin-inline:auto}
+.guide blockquote{margin:0 0 1.2rem;padding:.4rem 0 .4rem 1.2rem;border-left:3px solid var(--accent);font-size:1.1rem;line-height:1.7;color:var(--ink)}
+.guide-table{overflow-x:auto;margin:0 0 1.5rem}
+.guide-table table{width:100%;min-width:32rem;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.guide-table th,.guide-table td{padding:.6rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-bright)}
+.guide-table tbody th{font-weight:500}
+.guide-table td{white-space:nowrap}
 .guide-steps{margin:0 0 1.5rem;padding-left:1.4rem}
 .guide-steps li{padding-left:.4rem;margin-bottom:.8rem;line-height:1.7}
 .guide-agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1rem;margin-bottom:1.2rem}

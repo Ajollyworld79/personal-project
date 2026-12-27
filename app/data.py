@@ -7,7 +7,7 @@ PROJECTS = [
         slug="steptrace",
         title="steptrace — git bisect for AI Coding Agent Sessions",
         description=(
-            "Open-source tool that finds the step where a coding agent broke your code. It reads the session logs Claude Code, Codex, GitHub Copilot and other agents already write, rebuilds the repository as it was after any step, and bisects to the first step that makes your tests fail. Installs with <code>pip install agent-steptrace</code> from PyPI."
+            "Open-source tool for when something used to work. It searches your commits, your uncommitted changes and the session logs Claude Code, Codex, GitHub Copilot and other agents already write, and names the change that broke your code, without touching your work. Installs with <code>pip install agent-steptrace</code> from PyPI."
             "<!--more-->"
             "<strong>The problem.</strong> A coding agent works through 100–200 steps, reports \"tests pass\", and something is broken. steptrace names the step that did it, with its diff, the user's request that led to it and the agent's reasoning right before it. It needs no setup in the agent and makes no model calls."
             "<br><br>"
